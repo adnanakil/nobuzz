@@ -47,7 +47,7 @@ With no text argument it translates Claude's previous reply. Paste text after th
 
 ## How it works
 
-No magic. Claudette writes its previous reply to a temp file and runs `agy -p "Read the file at <path> and <plain-English style instructions>"` — agy's headless mode doesn't read stdin, so it reads the file itself — then prints Antigravity's output verbatim. If agy errors (usually auth), you see the actual error — Claude only offers its own rewrite as a clearly labeled fallback, because a debuzzer that quietly asks the buzzer to debuzz itself is how you end up with a load-bearing translation.
+No magic. Claudette writes its previous reply to a temp file and runs `agy -p "$(cat <file>) <plain-English style instructions>"` — agy's headless mode doesn't read stdin and won't read files outside the project, so the text goes straight into the prompt — then prints Antigravity's output verbatim. If agy errors (usually auth), you see the actual error — Claude only offers its own rewrite as a clearly labeled fallback, because a debuzzer that quietly asks the buzzer to debuzz itself is how you end up with a load-bearing translation.
 
 ## License
 
